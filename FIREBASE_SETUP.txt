@@ -1,0 +1,22 @@
+MALLAWAN JAN SEVA PORTAL — FIREBASE SETUP
+
+Important: The HTML file is Firebase-ready, but it cannot connect to a real shared database until you create/configure a Firebase project. Do not publish with placeholders.
+
+1) Open https://console.firebase.google.com/ and create a project.
+2) In Project settings > General > Your apps, register a Web app and copy the Firebase config values.
+3) In the HTML file, replace each PASTE_... value inside firebaseConfig with the exact values from Firebase.
+4) In Build > Authentication > Sign-in method, enable Email/Password.
+5) In Authentication > Users, add the administrator account using an email address you control. Set a strong password there (the password must NOT be placed in the HTML source).
+6) In Build > Firestore Database, create the database. Open Rules, paste firestore.rules, replace REPLACE_WITH_ADMIN_EMAIL with the exact admin email, and Publish.
+7) Deploy the updated HTML and firestore.rules-backed configuration to your hosting (e.g. GitHub Pages).
+
+How it works:
+- Any visitor can submit a complaint.
+- Only the configured admin email can read, update status, or delete complaints.
+- Admin dashboard receives new complaints live across devices.
+- Public visitors cannot read private complaint details.
+- This portal does not automatically forward complaints to government departments; office staff must take action.
+
+Privacy/security: Add a privacy notice, publish only with the responsible office's authorization, collect only necessary personal information, and do not request OTPs or sensitive documents. Keep admin email secure and enable appropriate account protections.
+
+Current admin login uses Firebase Email + Password, not the earlier browser-only password. The earlier password was insecure because anyone could inspect the HTML source. You may set the admin account password in Firebase Authentication, but never paste it into this HTML file.
